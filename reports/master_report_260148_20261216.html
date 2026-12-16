@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>베트맨 260148회차 마스터 분석 리포트 v5.1 FINAL</title>
+  <style>
+    :root {
+      --bg: #0B0E14;
+      --surface: #12161F;
+      --surface-2: #181E29;
+      --header-bg: rgba(11, 14, 20, 0.94);
+      --border: #252D3D;
+      --border-strong: #364156;
+      --text: #E6EDF3;
+      --text-sub: #CBD5E1;
+      --muted: #94A3B8;
+      --gold: #FDE047;
+      --gold-bg: rgba(250, 204, 21, 0.14);
+      --gold-border: rgba(250, 204, 21, 0.45);
+      --gold-row: rgba(250, 204, 21, 0.06);
+      --slate: #94A3B8;
+      --slate-bg: rgba(148, 163, 184, 0.12);
+      --slate-border: rgba(148, 163, 184, 0.35);
+      --slate-row: rgba(148, 163, 184, 0.05);
+      --green: #34D399;
+      --green-bg: rgba(52, 211, 153, 0.12);
+      --green-border: rgba(52, 211, 153, 0.4);
+      --orange: #FB923C;
+      --orange-bg: rgba(251, 146, 60, 0.13);
+      --orange-border: rgba(251, 146, 60, 0.45);
+      --red: #F87171;
+      --red-bg: rgba(248, 113, 113, 0.12);
+      --red-border: rgba(248, 113, 113, 0.45);
+      --blue: #60A5FA;
+      --blue-bg: rgba(96, 165, 250, 0.12);
+      --blue-border: rgba(96, 165, 250, 0.4);
+    }
+    html[data-theme="light"] {
+      --bg: #F4F6FA;
+      --surface: #FFFFFF;
+      --surface-2: #F0F3F8;
+      --header-bg: rgba(255, 255, 255, 0.95);
+      --border: #DCE2EC;
+      --border-strong: #BFC8D8;
+      --text: #111827;
+      --text-sub: #334155;
+      --muted: #64748B;
+      --gold: #854D0E;
+      --gold-bg: #FEF9C3;
+      --gold-border: #EAB308;
+      --gold-row: rgba(254, 249, 195, 0.55);
+      --slate: #475569;
+      --slate-bg: #F1F5F9;
+      --slate-border: #CBD5E1;
+      --slate-row: rgba(241, 245, 249, 0.7);
+      --green: #059669;
+      --green-bg: rgba(5, 150, 105, 0.10);
+      --green-border: rgba(5, 150, 105, 0.35);
+      --orange: #EA580C;
+      --orange-bg: rgba(234, 88, 12, 0.10);
+      --orange-border: rgba(234, 88, 12, 0.38);
+      --red: #DC2626;
+      --red-bg: rgba(220, 38, 38, 0.09);
+      --red-border: rgba(220, 38, 38, 0.35);
+      --blue: #2563EB;
+      --blue-bg: rgba(37, 99, 235, 0.10);
+      --blue-border: rgba(37, 99, 235, 0.35);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      font-size: 14.5px;
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    body { margin: 0; padding: 0; background-color: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, h4, p, ul, ol { margin-top: 0; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .tnum { font-variant-numeric: tabular-nums; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 18px; }
+    .topbar { position: sticky; top: 0; z-index: 100; background: var(--header-bg); border-bottom: 1px solid var(--border); backdrop-filter: blur(10px); }
+    .topbar-inner { max-width: 1120px; margin: 0 auto; padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; color: var(--gold); background: var(--gold-bg); border: 1px solid var(--gold-border); padding: 4px 10px; border-radius: 6px; white-space: nowrap; }
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+    .nav-tab { appearance: none; border: 1px solid transparent; background: transparent; color: var(--muted); font-family: inherit; font-size: 12.5px; font-weight: 600; padding: 5px 9px; border-radius: 6px; cursor: pointer; transition: all 0.15s ease; }
+    .nav-tab:hover { color: var(--text); background: var(--surface-2); }
+    .nav-tab.active { color: var(--blue); background: var(--blue-bg); border-color: var(--blue-border); }
+    .topbar-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .live-pill { font-size: 12px; font-weight: 700; color: var(--green); background: var(--green-bg); border: 1px solid var(--green-border); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+    .btn-util { appearance: none; border: 1px solid var(--border); background: var(--surface); color: var(--text-sub); font-family: inherit; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 6px; cursor: pointer; white-space: nowrap; }
+    .btn-util:hover { border-color: var(--border-strong); color: var(--text); background: var(--surface-2); }
+    .doc-section { display: block; padding: 28px 0 32px; border-bottom: 1px solid var(--border); }
+    .doc-section.is-hidden { display: none; }
+    .masthead { margin-bottom: 22px; }
+    .eyebrow { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .masthead h1 { font-size: 24px; line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .legend-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); padding-top: 8px; }
+    .badge { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border-radius: 5px; font-size: 11.5px; font-weight: 600; white-space: nowrap; line-height: 1.45; }
+    .b-gold { color: var(--gold); background: var(--gold-bg); border: 1px solid var(--gold-border); font-weight: 700; }
+    .b-slate { color: var(--slate); background: var(--slate-bg); border: 1px solid var(--slate-border); }
+    .b-green { color: var(--green); background: var(--green-bg); border: 1px solid var(--green-border); }
+    .b-orange { color: var(--orange); background: var(--orange-bg); border: 1px solid var(--orange-border); }
+    .b-red { color: var(--red); background: var(--red-bg); border: 1px solid var(--red-border); }
+    .b-blue { color: var(--blue); background: var(--blue-bg); border: 1px solid var(--blue-border); }
+    .b-muted { color: var(--muted); background: var(--surface-2); border: 1px solid var(--border); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 24px; }
+    .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 13px 14px; }
+    .kpi-label { font-size: 11.5px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+    .kpi-val { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+    .kpi-sub { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+    .sec-h2 { font-size: 17px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .step-h3 { font-size: 14px; font-weight: 700; color: var(--text); margin: 24px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 8px; }
+    .step-num { font-size: 11px; font-weight: 700; color: var(--blue); background: var(--blue-bg); padding: 2px 7px; border-radius: 4px; }
+    .table-wrap { width: 100%; overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+    thead th { background: var(--surface-2); color: var(--muted); font-size: 11.5px; font-weight: 600; padding: 9px 11px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    tbody td { padding: 9px 11px; border-bottom: 1px solid var(--border); vertical-align: middle; color: var(--text-sub); }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr.r-gold td { background: var(--gold-row); }
+    tbody tr.r-slate td { background: var(--slate-row); }
+    tbody tr.r-clickable { cursor: pointer; }
+    tbody tr.r-clickable:hover td { background: var(--surface-2); }
+    tbody tr.r-accent-red td:first-child { border-left: 3px solid var(--red); }
+    tbody tr.r-accent-orange td:first-child { border-left: 3px solid var(--orange); }
+    .footnote { font-size: 12.5px; color: var(--muted); margin-bottom: 16px; }
+    details.box { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin: 12px 0; }
+    details.box summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--text); list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    details.box summary::-webkit-details-marker { display: none; }
+    .details-body { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-sub); }
+    .match-header { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; }
+    .match-meta-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .match-kicker { font-size: 12px; font-weight: 700; color: var(--blue); }
+    .match-title { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .match-env { font-size: 12.5px; color: var(--muted); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 13px 15px; }
+    .card-title { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.02em; }
+    .card p { margin-bottom: 6px; font-size: 13px; color: var(--text-sub); }
+    .card p:last-child { margin-bottom: 0; }
+    .quant-db-bar { background: var(--surface-2); border: 1px solid var(--blue-border); border-left: 4px solid var(--blue); border-radius: 8px; padding: 13px 15px; margin: 12px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .form-strip { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
+    .form-pill { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 22px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+    .fp-w { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+    .fp-d { background: var(--orange-bg); color: var(--orange); border: 1px solid var(--orange-border); }
+    .fp-l { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+    .log-list { display: flex; flex-direction: column; gap: 5px; }
+    .log-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--surface-2); border-radius: 6px; padding: 6px 10px; font-size: 12.5px; border-left: 3px solid var(--border); }
+    .log-row.lr-w { border-left-color: var(--green); }
+    .log-row.lr-d { border-left-color: var(--orange); }
+    .log-row.lr-l { border-left-color: var(--red); }
+    .log-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .log-right { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+    .ha-tag { font-size: 10.5px; font-weight: 700; padding: 1px 5px; border-radius: 3px; background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+    ul.clean-list { margin: 0; padding-left: 18px; color: var(--text-sub); font-size: 13px; }
+    ul.clean-list li { margin-bottom: 5px; }
+    ul.clean-list li:last-child { margin-bottom: 0; }
+    .decision-panel { background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: 8px; padding: 14px 16px; margin-top: 14px; }
+    .decision-q { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+    .decision-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .call-btn { appearance: none; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-sub); font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 7px 12px; border-radius: 6px; cursor: pointer; }
+    .call-btn:hover { background: var(--surface-2); color: var(--text); }
+    .call-btn.active-enter { background: var(--green-bg); color: var(--green); border-color: var(--green); }
+    .call-btn.active-reduce { background: var(--orange-bg); color: var(--orange); border-color: var(--orange); }
+    .call-btn.active-pass { background: var(--red-bg); color: var(--red); border-color: var(--red); }
+    .call-unit { width: 72px; background: var(--surface); color: var(--text); border: 1px solid var(--border-strong); border-radius: 6px; padding: 6px 8px; font-size: 13px; font-family: inherit; }
+    .call-memo { flex: 1; min-width: 180px; background: var(--surface); color: var(--text); border: 1px solid var(--border-strong); border-radius: 6px; padding: 6px 10px; font-size: 13px; font-family: inherit; }
+    .toast { position: fixed; bottom: 22px; right: 22px; z-index: 200; background: var(--surface-2); color: var(--green); border: 1px solid var(--green); padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity 0.2s ease, transform 0.2s ease; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    footer { padding: 24px 0 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--muted); }
+    @media (max-width: 780px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } .grid-2, .grid-3 { grid-template-columns: 1fr; } .masthead h1 { font-size: 20px; } }
+    @media print { .no-print { display: none !important; } .doc-section.is-hidden { display: block !important; } body { background: #FFFFFF !important; color: #111827 !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand mono">260148회차 v5.1 FINAL</div>
+      <nav class="nav-tabs" aria-label="리포트 섹션">
+        <button type="button" class="nav-tab active" data-filter="all">전체 보기</button>
+        <button type="button" class="nav-tab" data-filter="sec-briefing">브리핑</button>
+        <button type="button" class="nav-tab" data-filter="sec-final">최종 점검</button>
+        <button type="button" class="nav-tab" data-filter="sec-m1">01 맨체스터</button>
+        <button type="button" class="nav-tab" data-filter="sec-m2">02 가시마</button>
+        <button type="button" class="nav-tab" data-filter="sec-m3">03 감바</button>
+        <button type="button" class="nav-tab" data-filter="sec-audit">규칙 검열</button>
+      </nav>
+      <div class="topbar-controls">
+        <span id="live-pill" class="live-pill mono">내 선택: 0건 · 0.0U</span>
+        <button id="btn-copy" type="button" class="btn-util">📋 내 픽 복사</button>
+        <button id="btn-theme" type="button" class="btn-util">☀️ 라이트</button>
+        <button id="btn-print" type="button" class="btn-util">🖨️ 인쇄</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="sec-briefing" class="doc-section">
+      <div class="masthead">
+        <div class="eyebrow mono">2026-12-16 10:14 생성 · 작성 Quant · 배당 수집 2026-12-15 19:35:18</div>
+        <h1>베트맨 260148회차 마스터 분석 리포트</h1>
+        <div class="legend-bar">
+          <span>기호·색상:</span>
+          <span class="badge b-gold">★ 주력 (확신2)</span>
+          <span class="badge b-slate">◆ 보조 (확신1)</span>
+          <span class="badge b-green">✔ 일치 · +EV · 승</span>
+          <span class="badge b-orange">▲ 엇갈림 · [장기·핵심] · 무</span>
+          <span class="badge b-red">[신규·핵심] · 위험 · 패</span>
+          <span class="badge b-blue">보정확률 · 권장유닛</span>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">추천 픽</div>
+          <div class="kpi-val tnum"><span style="color:var(--gold);">★ 0</span> / <span style="color:var(--slate);">◆ 0</span></div>
+          <div class="kpi-sub">추천 픽 없음 · 전 경기 패스/대기 (3경기 분석)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">규칙 15 가설 분포</div>
+          <div class="kpi-val" style="color:var(--green);">해당 없음 (0픽)</div>
+          <div class="kpi-sub">단일 가설 50% 초과 금지</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">라인업 확정 가능</div>
+          <div class="kpi-val" style="color:var(--orange);">가능 2 / 불가 1</div>
+          <div class="kpi-sub">발매 마감 전 선발 확인 기준</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">분석 대상 경기</div>
+          <div class="kpi-val">3경기</div>
+          <div class="kpi-sub">live_round_verified.json 연동</div>
+        </div>
+      </div>
+
+      <h2 class="sec-h2">오늘의 픽 한눈에 보기</h2>
+      <div class="table-wrap">
+        <table class="tnum">
+          <thead>
+            <tr>
+              <th>킥오프</th><th>경기</th><th>픽 &amp; 등급</th><th>배당</th>
+              <th>확률 (시장→보정)</th><th>EV</th><th>LV</th><th>유닛</th><th>정보</th><th>내 판정</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="r-clickable" data-jump="sec-m1"><td class="mono">12-16 05:00</td><td><strong>맨체스터 시티 vs 브래드퍼드 시티</strong></td><td><span class="badge b-muted">패스</span> <span style="font-size:11.5px;color:var(--muted);">최상위: 핸디캡 -2.0 패</span></td><td class="mono">3.15</td><td class="mono">31.23% → <span style="color:var(--blue);">52.06%</span></td><td><span class="badge b-green mono">+63.98%</span></td><td class="mono">-1.63%</td><td class="mono">0.0U</td><td>하</td><td data-summary-match="m1"><span class="badge b-muted">미선택</span></td></tr>
+<tr class="r-clickable" data-jump="sec-m2"><td class="mono">12-16 19:00</td><td><strong>가시마 앤틀러스 vs FC마치다 젤비아</strong></td><td><span class="badge b-muted">패스</span> <span style="font-size:11.5px;color:var(--muted);">최상위: 언더오버 2.5 오버</span></td><td class="mono">1.89</td><td class="mono">52.72% → <span style="color:var(--blue);">51.45%</span></td><td><span class="badge b-muted mono">-2.76%</span></td><td class="mono">-0.36%</td><td class="mono">0.0U</td><td>중</td><td data-summary-match="m2"><span class="badge b-muted">미선택</span></td></tr>
+<tr class="r-clickable" data-jump="sec-m3"><td class="mono">12-16 19:00</td><td><strong>감바 오사카 vs 가시와 레이솔</strong></td><td><span class="badge b-muted">패스</span> <span style="font-size:11.5px;color:var(--muted);">최상위: 핸디캡 1.0 승</span></td><td class="mono">1.80</td><td class="mono">51.99% → <span style="color:var(--blue);">58.52%</span></td><td><span class="badge b-green mono">+5.34%</span></td><td class="mono">-6.42%</td><td class="mono">0.0U</td><td>중</td><td data-summary-match="m3"><span class="badge b-muted">미선택</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="sec-final" class="doc-section">
+      <h2 class="sec-h2">
+        <span>최종 점검 브리핑</span>
+        <span class="badge b-blue mono">수집 시각 2026-12-15 19:35:18</span>
+      </h2>
+      <div class="card" style="border-left:4px solid var(--green); margin-bottom:14px;">
+        <p><strong style="color:var(--green);">최종 결론:</strong> 현재 시점 기준 EV/LV 및 정보 충분도를 충족하는 진입 픽 없음 — 전 경기 패스/라인업 대기.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="tnum">
+          <thead>
+            <tr><th>경기</th><th>픽</th><th>배당 / LV</th><th>핵심 판단 근거</th><th>상태</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>맨체스터 시티-브래드퍼드 시티</td><td><span class="badge b-muted">패스 (핸디캡 -2.0 패)</span></td><td class="mono">배당 3.15 · LV -1.63%</td><td>이종 리그 컵 + 새벽 4시 라인업 미확정으로 정보충분도 &#x27;하&#x27; 유지, 피나클 대비 배당 이점도 없어 전 마켓 패스 권장.</td><td><span class="badge b-orange">대기/패스</span></td></tr>
+<tr><td>가시마 앤틀러스-FC마치다 젤비아</td><td><span class="badge b-muted">패스 (언더오버 2.5 오버)</span></td><td class="mono">배당 1.89 · LV -0.36%</td><td>17시 공식 선발에서 스즈키 유마 결장과 마치다 부상 공백을 확인하기 전에는 선진입 금지, 라인업 확정 후 재계산 필수.</td><td><span class="badge b-orange">대기/패스</span></td></tr>
+<tr><td>감바 오사카-가시와 레이솔</td><td><span class="badge b-muted">패스 (핸디캡 1.0 승)</span></td><td class="mono">배당 1.80 · LV -6.42%</td><td>고이즈미 이탈로 감바 버티기·저득점 변수가 커졌지만 베트맨 배당(LV -6.4% 이하)의 가성비가 떨어져 패스, 17시 선발 확인 후 변동만 체크.</td><td><span class="badge b-orange">대기/패스</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">경기별 결장·명단 교차 확인 요약</div>
+        <ul class="clean-list">
+          <li><strong>맨체스터 시티 vs 브래드퍼드 시티:</strong> 맨시티는 코바치치(종아리·11경기, 직전 바르셀로나·첼시전 결장[장기]) 1명만 이탈하며 마레스카 감독이 포든·셰르키·루이·오라일리 등 대규모 로테이션 예고(MEN/WhoScored/Tribal 교차확인). 브래드퍼드는 리그 15경기 주전 사르세빅(1,284분·12/13 퇴장 징계)과 컵 3선발 랩슬리(경고누적▲) 징계, 라이트·포인턴·모건·웰치 4명 부상 이탈(WhoScored/Tribal/FBref).</li>
+<li><strong>가시마 앤틀러스 vs FC마치다 젤비아:</strong> 가시마 핵심 FW 스즈키 유마(리그 1,369분 1골 6도움)가 12/13 히로시마전 61분 상대 GK와 충돌 후 교체, 다리 부상 및 뇌진탕 의심으로 마치다전 결장 가능성(스포니치/오니키 감독 12/14 발언▲). 마치다는 구로다 감독이 부상자 속출을 언급하고 12/14 완전 비공개 훈련 진행(개별 결장자 비공개).</li>
+<li><strong>감바 오사카 vs 가시와 레이솔:</strong> 가시와 핵심 MF 고이즈미 요시오(리그 16선발 1,392분 4골 5도움·FotMob 7.71)가 12/13 오카야마전 경고로 12/16 감바전 공식 출전 정지(J리그 12/14 공식 발표). 감바는 웰통(11/9)·애덤스(11/22)·하야시(12/7) 등 공격진 장기 부상자 다수(최근 경기 선반영), 한다·미우라·아라키 등 추가 부상 리스트 존재(Forebet 단독?).</li>
+        </ul>
+      </div>
+    </section>
+
+    
+    <section id="sec-m1" class="doc-section">
+      <div class="match-header">
+        <div class="match-meta-top">
+          <span class="match-kicker mono">MATCH 01 · 2026-12-16 05:00 · 잉글랜드 리그컵</span>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <span class="badge b-muted">전 마켓 패스 / 보류</span>
+            <span class="badge b-orange">트랙 B (컵/비주류)</span>
+            <span class="badge b-orange">라인업 미확정(N)</span>
+            <span class="badge b-muted">정보 충분도: 하</span>
+          </div>
+        </div>
+        <div class="match-title">맨체스터 시티 vs 브래드퍼드 시티</div>
+        <div class="match-env">Etihad Stadium (주심: 미확인) · 반대 리스크 2건</div>
+      </div>
+
+      <h3 class="step-h3"><span class="step-num mono">STEP 01</span> 핵심 결론 · 진입 기준 &amp; 퀀트 실측</h3>
+      <div class="quant-db-bar tnum">
+        <div>
+          <div style="font-size:11.5px; color:var(--blue); font-weight:700; margin-bottom:3px;">퀀트 엔진 실측 — 최상위 참고 마켓 (핸디캡 -2.0 패 · 배당 3.15 · 트랙B(45/35/20))</div>
+          <div class="mono" style="font-size:14px; font-weight:700; color:var(--text);">피나클 공정확률 31.23% → 최종보정확률 <span style="color:var(--blue);">52.06%</span> <span style="font-size:12px; color:var(--muted); font-weight:500;">(원시모델 77.52%)</span></div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;"><span class="badge b-green mono">EV +63.98%</span><span class="badge b-orange mono">LV -1.63%</span><span class="badge b-muted">권장 0.0U (패스 · 이종리그/정보 하)</span></div>
+      </div>
+
+      <details class="box">
+        <summary>
+          <span>💡 용어·지표 해석 가이드 (LV -1.63% vs EV +63.98% 쉽게 읽기)</span>
+          <span style="font-size:12px; color:var(--muted);">펼치기 ▾</span>
+        </summary>
+        <div class="details-body">
+          <ul class="clean-list">
+            <li><strong>피나클 공정확률:</strong> 세계 최대 샤프 시장인 피나클 배당에서 수수료를 제거한 순수 시장 확률.</li>
+            <li><strong>피나클 역산(내재λ):</strong> 피나클에 베트맨과 같은 핸디캡/기준점이 없을 때, 피나클 승무패·언오버 배당에서 양 팀 기대득점(λ)을 역산해 변환한 공정확률.</li>
+            <li><strong>LV (Line Value · 시장 괴리율):</strong> 우리 분석을 빼고 순수 시장 확률만으로 베트맨 배당에 걸었을 때의 가격 유리함. <code>+</code>면 베트맨 가격표 자체가 싼 구간(S-Alert).</li>
+            <li><strong>EV (Expected Value · 기대수익률):</strong> 우리 최종보정확률 기준 기대수익률. 플러스(+)라도 이종 리그 컵·정보 부족·LV 기준 미달이면 엔진이 자동 패스.</li>
+          </ul>
+        </div>
+      </details>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-title">진입 마지노선 (보정확률 기준)</div>
+          <p class="mono">손익분기 <strong>1.92</strong> · +2% EV 컷 <strong>1.96</strong></p>
+          <p>기준 배당 미만으로 하락 시 기대값 훼손.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">엔진·검수 종합 결론</div>
+          <p>이종 리그 컵 + 새벽 4시 라인업 미확정으로 정보충분도 &#x27;하&#x27; 유지, 피나클 대비 배당 이점도 없어 전 마켓 패스 권장.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Kill Switch (진입 취소 트리거)</div>
+          <p style="color:var(--red);"><strong>⛔</strong> 라인업 확정 가능 여부(N) 및 미확인 변수(맨시티 실제 로테이션 폭(04:00 KST 라인업 발표), 브래드퍼드 부상자 4명의 정확한 시즌 선발 수 및 랩슬리 징계 최종 적용 여부(▲).) 확인 전 무리한 선진입 금지.</p>
+        </div>
+      </div>
+
+      <h3 class="step-h3"><span class="step-num mono">STEP 02</span> 시장 가격 · 전 마켓 퀀트 검증</h3>
+      <div class="table-wrap">
+        <table class="tnum">
+          <thead>
+            <tr>
+              <th>번호</th><th>마켓</th><th>픽</th><th>베트맨 배당</th><th>피나클 참고</th>
+              <th>공정확률</th><th>원시모델</th><th>보정확률</th><th>EV</th><th>LV</th><th>판정</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class=""><td class="mono">9183</td><td>일반</td><td><strong>승</strong></td><td class="mono">1.04 → <strong>1.08</strong></td><td class="mono">1.13</td><td class="mono">85.30%</td><td class="mono" style="color:var(--muted);">43.79%</td><td class="mono" style="color:var(--blue);">66.62%</td><td class="mono"><span style="color:var(--muted);">-28.72%</span></td><td class="mono"><span style="color:var(--muted);">-8.73%</span></td><td><span class="badge b-muted">패스</span></td></tr><tr class=""><td class="mono">9183</td><td>일반</td><td><strong>무</strong></td><td class="mono">7.60 → <strong>7.40</strong></td><td class="mono">10.53</td><td class="mono">9.15%</td><td class="mono" style="color:var(--muted);">28.15%</td><td class="mono" style="color:var(--blue);">17.70%</td><td class="mono"><span style="color:var(--green);">+29.24%</span></td><td class="mono"><span style="color:var(--muted);">-33.18%</span></td><td><span class="badge b-muted">패스</span></td></tr><tr class=""><td class="mono">9183</td><td>일반</td><td><strong>패</strong></td><td class="mono">14.50 → <strong>9.90</strong></td><td class="mono">17.38</td><td class="mono">5.55%</td><td class="mono" style="color:var(--muted);">28.06%</td><td class="mono" style="color:var(--blue);">15.68%</td><td class="mono"><span style="color:var(--green);">+72.43%</span></td><td class="mono"><span style="color:var(--muted);">-38.99%</span></td><td><span class="badge b-muted">패스</span></td></tr><tr class=""><td class="mono">9184</td><td>핸디캡 -2.0</td><td><strong>승</strong></td><td class="mono"><strong>1.73</strong></td><td class="mono">피나클 역산(내재λ)</td><td class="mono">47.79%</td><td class="mono" style="color:var(--muted);">8.90%</td><td class="mono" style="color:var(--blue);">30.29%</td><td class="mono"><span style="color:var(--muted);">-47.60%</span></td><td class="mono"><span style="color:var(--muted);">-17.32%</span></td><td><span class="badge b-muted">패스</span></td></tr><tr class=""><td class="mono">9184</td><td>핸디캡 -2.0</td><td><strong>무</strong></td><td class="mono"><strong>3.75</strong></td><td class="mono">피나클 역산(내재λ)</td><td class="mono">20.98%</td><td class="mono" style="color:var(--muted);">13.58%</td><td class="mono" style="color:var(--blue);">17.65%</td><td class="mono"><span style="color:var(--muted);">-33.81%</span></td><td class="mono"><span style="color:var(--muted);">-21.32%</span></td><td><span class="badge b-muted">패스</span></td></tr><tr class="r-slate"><td class="mono">9184</td><td>핸디캡 -2.0</td><td><strong>패</strong></td><td class="mono"><strong>3.15</strong></td><td class="mono">피나클 역산(내재λ)</td><td class="mono">31.23%</td><td class="mono" style="color:var(--muted);">77.52%</td><td class="mono" style="color:var(--blue);">52.06%</td><td class="mono"><span style="color:var(--green);">+63.98%</span></td><td class="mono"><span style="color:var(--orange);">-1.63%</span></td><td><span class="badge b-muted">패스 (최상위)</span></td></tr><tr class=""><td class="mono">9185</td><td>핸디캡 -3.0</td><td><strong>승</strong></td><td class="mono"><strong>2.75</strong></td><td class="mono">피나클 역산(내재λ)</td><td class="mono">28.60%</td><td class="mono" style="color:var(--muted);">2.88%</td><td class="mono" style="color:var(--blue);">17.03%</td><td class="mono"><span style="color:var(--muted);">-53.18%</span></td><td class="mono"><span style="color:var(--muted);">-21.34%</span></td><td><span class="badge b-muted">패스</span></td></tr><tr class=""><td class="mono">9185</td><td>핸디캡 -3.0</td><td><strong>무</strong></td><td class="mono"><strong>4.15</strong></td><td class="mono">피나클 역산(내재λ)</td><td class="mono">19.19%</td><td class="mono" style="color:var(--muted);">6.02%</td><td class="mono" style="color:var(--blue);">13.26%</td><td class="mono"><span style="color:var(--muted);">-44.95%</span></td><td class="mono"><span style="color:var(--muted);">-20.37%</span></td><td><span class="badge b-muted">패스</span></td></tr><tr class=""><td class="mono">9185</td><td>핸디캡 -3.0</td><td><strong>패</strong></td><td class="mono"><strong>1.79</strong></td><td class="mono">피나클 역산(내재λ)</td><td class="mono">52.21%</td><td class="mono" style="color:var(--muted);">91.10%</td><td class="mono" style="color:var(--blue);">69.71%</td><td class="mono"><span style="color:var(--green);">+24.78%</span></td><td class="mono"><span style="color:var(--muted);">-6.55%</span></td><td><span class="badge b-muted">패스</span></td></tr><tr class=""><td class="mono">9186</td><td>소수핸디 -4.5</td><td><strong>승</strong></td><td class="mono">4.65 → <strong>4.16</strong></td><td class="mono">피나클 역산(내재λ)</td><td class="mono">14.73%</td><td class="mono" style="color:var(--muted);">0.78%</td><td class="mono" style="color:var(--blue);">8.45%</td><td class="mono"><span style="color:var(--muted);">-64.83%</span></td><td class="mono"><span style="color:var(--muted);">-38.71%</span></td><td><span class="badge b-muted">패스</span></td></tr><tr class=""><td class="mono">9186</td><td>소수핸디 -4.5</td><td><strong>패</strong></td><td class="mono">1.07 → <strong>1.10</strong></td><td class="mono">피나클 역산(내재λ)</td><td class="mono">85.27%</td><td class="mono" style="color:var(--muted);">99.22%</td><td class="mono" style="color:var(--blue);">91.55%</td><td class="mono"><span style="color:var(--green);">+0.70%</span></td><td class="mono"><span style="color:var(--muted);">-6.21%</span></td><td><span class="badge b-muted">패스</span></td></tr><tr class=""><td class="mono">9187</td><td>언더오버 3.5</td><td><strong>언더</strong></td><td class="mono"><strong>2.07</strong></td><td class="mono">2.03 (기준 3.75)</td><td class="mono">47.56%</td><td class="mono" style="color:var(--muted);">71.85%</td><td class="mono" style="color:var(--blue);">58.49%</td><td class="mono"><span style="color:var(--green);">+21.08%</span></td><td class="mono"><span style="color:var(--orange);">-1.55%</span></td><td><span class="badge b-muted">패스</span></td></tr><tr class=""><td class="mono">9187</td><td>언더오버 3.5</td><td><strong>오버</strong></td><td class="mono"><strong>1.50</strong></td><td class="mono">1.85 (기준 3.75)</td><td class="mono">52.44%</td><td class="mono" style="color:var(--muted);">28.15%</td><td class="mono" style="color:var(--blue);">41.51%</td><td class="mono"><span style="color:var(--muted);">-37.74%</span></td><td class="mono"><span style="color:var(--muted);">-21.34%</span></td><td><span class="badge b-muted">패스</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="step-h3"><span class="step-num mono">STEP 03</span> 일정 · 폼 &amp; xG 흐름 · 최근 8경기</h3>
+      <div class="table-wrap">
+        <table class="tnum">
+          <thead>
+            <tr><th>항목</th><th>맨체스터 시티 (홈)</th><th>브래드퍼드 시티 (원정)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>홈/원정 평균 득실</td>
+              <td class="mono">홈 2.12득 / 1.38실</td>
+              <td class="mono">원정 0.75득 / 0.62실</td>
+            </tr>
+            <tr>
+              <td>시즌 평균 득실</td>
+              <td class="mono">2.00득 / 1.33실</td>
+              <td class="mono">1.11득 / 0.78실</td>
+            </tr>
+            <tr>
+              <td>최근 5G 평균 npxG / npxGA</td>
+              <td class="mono">1.80 / 1.40</td>
+              <td class="mono">2.00 / 1.20</td>
+            </tr>
+            <tr>
+              <td>휴식일 · 최근 14일 일정</td>
+              <td class="mono"><strong>3.1일</strong> · 14일간 3경기</td>
+              <td class="mono"><strong>3.2일</strong> · 14일간 1경기</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card" style="margin-bottom:12px;">
+        <div class="card-title">동기 · 일정 · 피로도 정성 분석</div>
+        <p>맨시티는 EPL 2위(28점·아스널과 3점 차)이나 최근 공식 8경기 1승 부진 속 주말 헐시티전 등 연말 일정 대비 주전 휴식 우선. 3부 브래드퍼드는 공식 9경기 무패(EFL컵 최근 4경기 3무실점)로 8강 총력전 동기 강함.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card"><div class="card-title">맨체스터 시티 최근 8경기 (1승 4무 3패 · 11득 13실)</div><div class="form-strip"><span class="form-pill fp-l">패</span><span class="form-pill fp-l">패</span><span class="form-pill fp-l">패</span><span class="form-pill fp-d">무</span><span class="form-pill fp-d">무</span><span class="form-pill fp-w">승</span><span class="form-pill fp-d">무</span><span class="form-pill fp-d">무</span></div><div class="log-list tnum"><div class="log-row lr-l"><div class="log-left"><span class="badge b-red">패</span><span class="mono">10/24</span><span class="ha-tag">원</span><span>Aston Villa</span></div><div class="log-right mono"><strong>1-2</strong><span style="color:var(--muted); font-size:11.5px;">Premier League</span></div></div><div class="log-row lr-l"><div class="log-left"><span class="badge b-red">패</span><span class="mono">11/01</span><span class="ha-tag">홈</span><span>Brighton &amp; Hove Albion</span></div><div class="log-right mono"><strong>0-1</strong><span style="color:var(--muted); font-size:11.5px;">Premier League</span></div></div><div class="log-row lr-l"><div class="log-left"><span class="badge b-red">패</span><span class="mono">11/08</span><span class="ha-tag">원</span><span>Nottingham Forest</span></div><div class="log-right mono"><strong>1-3</strong><span style="color:var(--muted); font-size:11.5px;">Premier League</span></div></div><div class="log-row lr-d"><div class="log-left"><span class="badge b-orange">무</span><span class="mono">11/21</span><span class="ha-tag">홈</span><span>Fulham</span></div><div class="log-right mono"><strong>1-1</strong><span style="color:var(--muted); font-size:11.5px;">Premier League</span></div></div><div class="log-row lr-d"><div class="log-left"><span class="badge b-orange">무</span><span class="mono">11/30</span><span class="ha-tag">원</span><span>Arsenal</span></div><div class="log-right mono"><strong>2-2</strong><span style="color:var(--muted); font-size:11.5px;">Premier League</span></div></div><div class="log-row lr-w"><div class="log-left"><span class="badge b-green">승</span><span class="mono">12/03</span><span class="ha-tag">홈</span><span>Leeds United</span></div><div class="log-right mono"><strong>2-0</strong><span style="color:var(--muted); font-size:11.5px;">Premier League</span></div></div><div class="log-row lr-d"><div class="log-left"><span class="badge b-orange">무</span><span class="mono">12/06</span><span class="ha-tag">원</span><span>Brentford</span></div><div class="log-right mono"><strong>1-1</strong><span style="color:var(--muted); font-size:11.5px;">Premier League</span></div></div><div class="log-row lr-d"><div class="log-left"><span class="badge b-orange">무</span><span class="mono">12/13</span><span class="ha-tag">홈</span><span>Chelsea</span></div><div class="log-right mono"><strong>3-3</strong><span style="color:var(--muted); font-size:11.5px;">Premier League</span></div></div></div></div>
+        <div class="card"><div class="card-title">브래드퍼드 시티 최근 8경기 (2승 5무 1패 · 10득 9실)</div><div class="form-strip"><span class="form-pill fp-d">무</span><span class="form-pill fp-d">무</span><span class="form-pill fp-l">패</span><span class="form-pill fp-d">무</span><span class="form-pill fp-w">승</span><span class="form-pill fp-d">무</span><span class="form-pill fp-d">무</span><span class="form-pill fp-w">승</span></div><div class="log-list tnum"><div class="log-row lr-d"><div class="log-left"><span class="badge b-orange">무</span><span class="mono">10/21</span><span class="ha-tag">원</span><span>Burton Albion</span></div><div class="log-right mono"><strong>0-0</strong><span style="color:var(--muted); font-size:11.5px;">EFL League One</span></div></div><div class="log-row lr-d"><div class="log-left"><span class="badge b-orange">무</span><span class="mono">10/24</span><span class="ha-tag">원</span><span>Oxford United</span></div><div class="log-right mono"><strong>0-0</strong><span style="color:var(--muted); font-size:11.5px;">EFL League One</span></div></div><div class="log-row lr-l"><div class="log-left"><span class="badge b-red">패</span><span class="mono">10/31</span><span class="ha-tag">홈</span><span>Huddersfield Town</span></div><div class="log-right mono"><strong>0-3</strong><span style="color:var(--muted); font-size:11.5px;">EFL League One</span></div></div><div class="log-row lr-d"><div class="log-left"><span class="badge b-orange">무</span><span class="mono">11/22</span><span class="ha-tag">홈</span><span>Doncaster Rovers</span></div><div class="log-right mono"><strong>2-2</strong><span style="color:var(--muted); font-size:11.5px;">EFL League One</span></div></div><div class="log-row lr-w"><div class="log-left"><span class="badge b-green">승</span><span class="mono">11/25</span><span class="ha-tag">홈</span><span>Barnsley</span></div><div class="log-right mono"><strong>3-0</strong><span style="color:var(--muted); font-size:11.5px;">EFL League One</span></div></div><div class="log-row lr-d"><div class="log-left"><span class="badge b-orange">무</span><span class="mono">11/29</span><span class="ha-tag">원</span><span>Wycombe Wanderers</span></div><div class="log-right mono"><strong>2-2</strong><span style="color:var(--muted); font-size:11.5px;">EFL League One</span></div></div><div class="log-row lr-d"><div class="log-left"><span class="badge b-orange">무</span><span class="mono">12/02</span><span class="ha-tag">홈</span><span>Milton Keynes Dons</span></div><div class="log-right mono"><strong>1-1</strong><span style="color:var(--muted); font-size:11.5px;">EFL League One</span></div></div><div class="log-row lr-w"><div class="log-left"><span class="badge b-green">승</span><span class="mono">12/13</span><span class="ha-tag">홈</span><span>AFC Wimbledon</span></div><div class="log-right mono"><strong>2-1</strong><span style="color:var(--muted); font-size:11.5px;">EFL League One</span></div></div></div></div>
+      </div>
+      <div class="footnote"><strong>최근 24개월 맞대결:</strong> 최근 24개월 맞대결 기록 없음</div>
+
+      <h3 class="step-h3"><span class="step-num mono">STEP 04</span> 결장자 교차 검증 (핵심·주전 vs 장기·비주전 분리)</h3>
+      <div class="card-title" style="margin:8px 0 6px;">A. 핵심·주전 결장 및 출전 변수</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>팀</th><th>선수 (포지션)</th><th>구분</th><th>영향도</th><th>대체자 공백</th><th>검증</th></tr>
+          </thead>
+          <tbody><tr class="r-accent-red"><td>브래드퍼드 시티</td><td><strong>Antoni Sarcevic(퇴장징계)</strong> (미드필더)</td><td><span class="badge b-red">[신규·핵심]</span></td><td class="mono">영향도 0.06</td><td>대체자 공백: <strong>중</strong></td><td><span class="badge b-green">✔ 교차 확인</span></td></tr><tr class="r-accent-orange"><td>브래드퍼드 시티</td><td><strong>George Lapslie(경고누적▲)</strong> (미드필더)</td><td><span class="badge b-orange">▲ 엇갈림</span></td><td class="mono">영향도 0.04</td><td>대체자 공백: <strong>하</strong></td><td><span class="badge b-orange">▲ 사후 채점</span></td></tr></tbody>
+        </table>
+      </div>
+
+      <div class="card-title" style="margin:12px 0 6px;">B. 장기 결장 · 로테이션 · 비주전 (1인 1행 개별 명단)</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>팀</th><th>선수 (포지션)</th><th>구분</th><th>영향도</th><th>대체자 공백</th></tr>
+          </thead>
+          <tbody><tr><td>맨체스터 시티</td><td>Mateo Kovacic(기존결장) (미드필더)</td><td><span class="badge b-muted">[장기]</span></td><td class="mono">영향도 0.04</td><td>대체자 공백: 하</td></tr></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">결장·로테이션 교차 확인 상세</div>
+        <p>맨시티는 코바치치(종아리·11경기, 직전 바르셀로나·첼시전 결장[장기]) 1명만 이탈하며 마레스카 감독이 포든·셰르키·루이·오라일리 등 대규모 로테이션 예고(MEN/WhoScored/Tribal 교차확인). 브래드퍼드는 리그 15경기 주전 사르세빅(1,284분·12/13 퇴장 징계)과 컵 3선발 랩슬리(경고누적▲) 징계, 라이트·포인턴·모건·웰치 4명 부상 이탈(WhoScored/Tribal/FBref).</p>
+      </div>
+
+      <h3 class="step-h3"><span class="step-num mono">STEP 05</span> 여론 · 대중의 착시 vs 데이터 반전 · 내 최종 판단</h3>
+      <div class="card" style="margin-bottom:10px;">
+        <div class="card-title">현지 · 국내 여론 및 시장 시선</div>
+        <p>현지·국내 여론 모두 맨시티의 최근 수비 불안(첼시전 3-3)과 로테이션 예고로 브래드퍼드 선전을 주목하나, 브래드퍼드 역시 중원 핵심 징계와 6명 이탈로 최정예 가동이 불가능한 상황.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card" style="border-top:2px solid var(--orange);">
+          <div class="card-title" style="color:var(--orange);">대중의 착시 (Crowd Illusion)</div>
+          <p>최근 8경기 1승에 3-3 난타전을 치른 맨시티가 로테이션까지 돌리니, 3부리그 9경기 무패 브래드퍼드가 핸디캡에서 무난히 버틸 것이라는 기대감.</p>
+        </div>
+        <div class="card" style="border-top:2px solid var(--green);">
+          <div class="card-title" style="color:var(--green);">데이터 반전 (Data Reversal)</div>
+          <p>브래드퍼드도 주전 미드필더 사르세빅(퇴장)과 컵 주전 랩슬리(경고 누적) 등 총 6명이 이탈했고, 맨시티는 포든·셰르키 등 주전 탈환 의지가 강한 1.5군 공격진이 선발 출격할 전망.</p>
+        </div>
+      </div>
+      <div class="card" style="border-top:2px solid var(--red); margin-bottom:12px;">
+        <div class="card-title" style="color:var(--red);">확인 못 한 것 (블라인드 스팟)</div>
+        <p>맨시티 실제 로테이션 폭(04:00 KST 라인업 발표), 브래드퍼드 부상자 4명의 정확한 시즌 선발 수 및 랩슬리 징계 최종 적용 여부(▲).</p>
+      </div>
+
+      <div class="decision-panel no-print" data-call-id="m1" data-label="맨체스터 시티 vs 브래드퍼드 시티">
+        <div class="decision-q">자가 점검: 이종 리그 컵 + 새벽 4시 라인업 미확정으로 정보충분도 &#x27;하&#x27; 유지, 피나클 대비 배당 이점도 없어 전 마켓 패스 권장.</div>
+        <div class="decision-controls">
+          <button type="button" class="call-btn" data-st="enter">✅ 진입 확정</button>
+          <button type="button" class="call-btn" data-st="reduce">⚠️ 유닛 축소</button>
+          <button type="button" class="call-btn" data-st="pass">⛔ 보류·패스</button>
+          <input type="number" class="call-unit mono" step="0.5" min="0" value="1.0" aria-label="유닛" />
+          <input type="text" class="call-memo" placeholder="내 최종 메모 (예: 17시 라인업 확인 후 결정)" />
+        </div>
+      </div>
+    </section>
+
+
+    <section id="sec-m2" class="doc-section">
+      <div class="match-header">
+        <div class="match-meta-top">
+          <span class="match-kicker mono">MATCH 02 · 2026-12-16 19:00 · 일본 J1리그</span>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <span class="badge b-muted">전 마켓 패스 / 보류</span>
+            <span class="badge b-orange">트랙 B (컵/비주류)</span>
+            <span class="badge b-green">라인업 확정 가능(Y)</span>
+            <span class="badge b-muted">정보 충분도: 중</span>
+          </div>
+        </div>
+        <div class="match-title">가시마 앤틀러스 vs FC마치다 젤비아</div>
+        <div class="match-env">Kashima Soccer Stadium (주심: 미확인) · 반대 리스크 2건</div>
+      </div>
+
+      <h3 class="step-h3"><span class="step-num mono">STEP 01</span> 핵심 결론 · 진입 기준 &amp; 퀀트 실측</h3>
+      <div class="quant-db-bar tnum">
+        <div>
+          <div style="font-size:11.5px; color:var(--blue); font-weight:700; margin-bottom:3px;">퀀트 엔진 실측 — 최상위 참고 마켓 (언더오버 2.5 오버 · 배당 1.89 · 트랙B(45/35/20))</div>
+          <div class="mono" style="font-size:14px; font-weight:700; color:var(--text);">피나클 공정확률 52.72% → 최종보정확률 <span style="color:var(--blue);">51.45%</span> <span style="font-size:12px; color:var(--muted); font-weight:500;">(원시모델 49.90%)</span></div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;"><span class="badge b-red mono">EV -2.76%</span><span class="badge b-orange mono">LV -0.36%</span><span class="badge b-muted">권장 0.0U (패스 · 컷오프 미달)</span></div>
+      </div>
+
+      <details class="box">
+        <summary>
+          <span>💡 용어·지표 해석 가이드 (LV -0.36% vs EV -2.76% 쉽게 읽기)</span>
+          <span style="font-size:12px; color:var(--muted);">펼치기 ▾</span>
+        </summary>
+        <div class="details-body">
+          <ul class="clean-list">
+            <li><strong>피나클 공정확률:</strong> 세계 최대 샤프 시장인 피나클 배당에서 수수료를 제거한 순수 시장 확률.</li>
+            <li><strong>피나클 역산(내재λ):</strong> 피나클에 베트맨과 같은 핸디캡/기준점이 없을 때, 피나클 승무패·언오버 배당에서 양 팀 기대득점(λ)을 역산해 변환한 공정확률.</li>
+            <li><strong>LV (Line Value · 시장 괴리율):</strong> 우리 분석을 빼고 순수 시장 확률만으로 베트맨 배당에 걸었을 때의 가격 유리함. <code>+</code>면 베트맨 가격표 자체가 싼 구간(S-Alert).</li>
+            <li><strong>EV (Expected Value · 기대수익률):</strong> 우리 최종보정확률 기준 기대수익률. 플러스(+)라도 이종 리그 컵·정보 부족·LV 기준 미달이면 엔진이 자동 패스.</li>
+          </ul>
+        </div>
+      </details>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-title">진입 마지노선 (보정확률 기준)</div>
+          <p class="mono">손익분기 <strong>1.94</strong> · +2% EV 컷 <strong>1.98</strong></p>
+          <p>기준 배당 미만으로 하락 시 기대값 훼손.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">엔진·검수 종합 결론</div>
+          <p>17시 공식 선발에서 스즈키 유마 결장과 마치다 부상 공백을 확인하기 전에는 선진입 금지, 라인업 확정 후 재계산 필수.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Kill Switch (진입 취소 트리거)</div>
+          <p style="color:var(--red);"><strong>⛔</strong> 라인업 확정 가능 여부(Y) 및 미확인 변수(스즈키 유마 최종 출전 여부 및 마치다 비공개 훈련 부상자 개별 명단(경기 2시간 전 17:00 KST 공식 선발 발표로 최종 확인 가능).) 확인 전 무리한 선진입 금지.</p>
+        </div>
+      </div>
+
+      <h3 class="step-h3"><span class="step-num mono">STEP 02</span> 시장 가격 · 전 마켓 퀀트 검증</h3>
+      <div class="table-wrap">
+        <table class="tnum">
+          <thead>
+            <tr>
+              <th>번호</th><th>마켓</th><th>픽</th><th>베트맨 배당</th><th>피나클 참고</th>
+              <th>공정확률</th><th>원시모델</th><th>보정확률</th><th>EV</th><th>LV</th><th>판정</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class=""><td class="mono">9197</td><td>일반</td><td><strong>승</strong></td><td class="mono">2.27 → <strong>2.32</strong></td><td class="mono">2.49</td><td class="mono">38.73%</td><td class="mono" style="color:var(--muted);">28.27%</td><td class="mono" style="color:var(--blue);">34.02%</td><td class="mono"><span style="color:var(--muted);">-21.07%</span></td><td class="mono"><span style="color:var(--muted);">-10.15%</span></td><td><span class="badge b-muted">패스</span></td></tr><tr class=""><td class="mono">9197</td><td>일반</td><td><strong>무</strong></td><td class="mono">3.10 → <strong>2.95</strong></td><td class="mono">3.40</td><td class="mono">28.36%</td><td class="mono" style="color:var(--muted);">28.25%</td><td class="mono" style="color:var(--blue);">28.31%</td><td class="mono"><span style="color:var(--muted);">-16.48%</span></td><td class="mono"><span style="color:var(--muted);">-16.33%</span></td><td><span class="badge b-muted">패스</span></td></tr><tr class=""><td class="mono">9197</td><td>일반</td><td><strong>패</strong></td><td class="mono">2.50 → <strong>2.55</strong></td><td class="mono">2.93</td><td class="mono">32.91%</td><td class="mono" style="color:var(--muted);">43.48%</td><td class="mono" style="color:var(--blue);">37.67%</td><td class="mono"><span style="color:var(--muted);">-3.95%</span></td><td class="mono"><span style="color:var(--muted);">-16.08%</span></td><td><span class="badge b-muted">패스</span></td></tr><tr class=""><td class="mono">9198</td><td>핸디캡 -1.0</td><td><strong>승</strong></td><td class="mono"><strong>4.95</strong></td><td class="mono">피나클 역산(내재λ)</td><td class="mono">19.27%</td><td class="mono" style="color:var(--muted);">11.98%</td><td class="mono" style="color:var(--blue);">15.99%</td><td class="mono"><span style="color:var(--muted);">-20.86%</span></td><td class="mono"><span style="color:var(--orange);">-4.63%</span></td><td><span class="badge b-muted">패스</span></td></tr><tr class=""><td class="mono">9198</td><td>핸디캡 -1.0</td><td><strong>무</strong></td><td class="mono"><strong>3.70</strong></td><td class="mono">피나클 역산(내재λ)</td><td class="mono">19.68%</td><td class="mono" style="color:var(--muted);">16.29%</td><td class="mono" style="color:var(--blue);">18.15%</td><td class="mono"><span style="color:var(--muted);">-32.83%</span></td><td class="mono"><span style="color:var(--muted);">-27.19%</span></td><td><span class="badge b-muted">패스</span></td></tr><tr class=""><td class="mono">9198</td><td>핸디캡 -1.0</td><td><strong>패</strong></td><td class="mono"><strong>1.45</strong></td><td class="mono">피나클 역산(내재λ)</td><td class="mono">61.05%</td><td class="mono" style="color:var(--muted);">71.73%</td><td class="mono" style="color:var(--blue);">65.86%</td><td class="mono"><span style="color:var(--muted);">-4.50%</span></td><td class="mono"><span style="color:var(--muted);">-11.47%</span></td><td><span class="badge b-muted">패스</span></td></tr><tr class=""><td class="mono">9199</td><td>언더오버 2.5</td><td><strong>언더</strong></td><td class="mono"><strong>1.61</strong></td><td class="mono">2.05 (기준 2.25)</td><td class="mono">47.28%</td><td class="mono" style="color:var(--muted);">50.10%</td><td class="mono" style="color:var(--blue);">48.55%</td><td class="mono"><span style="color:var(--muted);">-21.83%</span></td><td class="mono"><span style="color:var(--muted);">-23.88%</span></td><td><span class="badge b-muted">패스</span></td></tr><tr class="r-slate"><td class="mono">9199</td><td>언더오버 2.5</td><td><strong>오버</strong></td><td class="mono"><strong>1.89</strong></td><td class="mono">1.83 (기준 2.25)</td><td class="mono">52.72%</td><td class="mono" style="color:var(--muted);">49.90%</td><td class="mono" style="color:var(--blue);">51.45%</td><td class="mono"><span style="color:var(--muted);">-2.76%</span></td><td class="mono"><span style="color:var(--orange);">-0.36%</span></td><td><span class="badge b-muted">패스 (최상위)</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="step-h3"><span class="step-num mono">STEP 03</span> 일정 · 폼 &amp; xG 흐름 · 최근 8경기</h3>
+      <div class="table-wrap">
+        <table class="tnum">
+          <thead>
+            <tr><th>항목</th><th>가시마 앤틀러스 (홈)</th><th>FC마치다 젤비아 (원정)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>홈/원정 평균 득실</td>
+              <td class="mono">홈 1.74득 / 0.63실</td>
+              <td class="mono">원정 2.06득 / 0.83실</td>
+            </tr>
+            <tr>
+              <td>시즌 평균 득실</td>
+              <td class="mono">1.71득 / 1.21실</td>
+              <td class="mono">1.68득 / 0.92실</td>
+            </tr>
+            <tr>
+              <td>최근 5G 평균 npxG / npxGA</td>
+              <td class="mono">1.00 / 2.00</td>
+              <td class="mono">1.40 / 0.60</td>
+            </tr>
+            <tr>
+              <td>휴식일 · 최근 14일 일정</td>
+              <td class="mono"><strong>3.2일</strong> · 14일간 2경기</td>
+              <td class="mono"><strong>4.2일</strong> · 14일간 2경기</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card" style="margin-bottom:12px;">
+        <div class="card-title">동기 · 일정 · 피로도 정성 분석</div>
+        <p>가시마는 9위(25점)로 최근 5경기 무승(2무 3패) 부진 속 오니키 감독 경질론 대두. 마치다는 3위(37점·선두 도쿄와 7점 차, 1경기 덜 치름)로 리그·일왕배·르방컵·ACL2 4관왕 도전 의지 천명.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card"><div class="card-title">가시마 앤틀러스 최근 8경기 (1승 3무 4패 · 13득 16실)</div><div class="form-strip"><span class="form-pill fp-d">무</span><span class="form-pill fp-l">패</span><span class="form-pill fp-w">승</span><span class="form-pill fp-l">패</span><span class="form-pill fp-d">무</span><span class="form-pill fp-d">무</span><span class="form-pill fp-l">패</span><span class="form-pill fp-l">패</span></div><div class="log-list tnum"><div class="log-row lr-d"><div class="log-left"><span class="badge b-orange">무</span><span class="mono">10/21</span><span class="ha-tag">원</span><span>Kyoto Sanga</span></div><div class="log-right mono"><strong>2-2</strong><span style="color:var(--muted); font-size:11.5px;">Japanese J1 League</span></div></div><div class="log-row lr-l"><div class="log-left"><span class="badge b-red">패</span><span class="mono">10/24</span><span class="ha-tag">홈</span><span>Kashiwa Reysol</span></div><div class="log-right mono"><strong>2-3</strong><span style="color:var(--muted); font-size:11.5px;">Japanese J1 League</span></div></div><div class="log-row lr-w"><div class="log-left"><span class="badge b-green">승</span><span class="mono">10/31</span><span class="ha-tag">홈</span><span>Cerezo Osaka</span></div><div class="log-right mono"><strong>4-1</strong><span style="color:var(--muted); font-size:11.5px;">Japanese J1 League</span></div></div><div class="log-row lr-l"><div class="log-left"><span class="badge b-red">패</span><span class="mono">11/07</span><span class="ha-tag">원</span><span>FC Tokyo</span></div><div class="log-right mono"><strong>0-2</strong><span style="color:var(--muted); font-size:11.5px;">Japanese J1 League</span></div></div><div class="log-row lr-d"><div class="log-left"><span class="badge b-orange">무</span><span class="mono">11/20</span><span class="ha-tag">홈</span><span>Shimizu S-Pulse</span></div><div class="log-right mono"><strong>1-1</strong><span style="color:var(--muted); font-size:11.5px;">Japanese J1 League</span></div></div><div class="log-row lr-d"><div class="log-left"><span class="badge b-orange">무</span><span class="mono">11/28</span><span class="ha-tag">홈</span><span>Fagiano Okayama</span></div><div class="log-right mono"><strong>1-1</strong><span style="color:var(--muted); font-size:11.5px;">Japanese J1 League</span></div></div><div class="log-row lr-l"><div class="log-left"><span class="badge b-red">패</span><span class="mono">12/05</span><span class="ha-tag">원</span><span>JEF United Ichihara-Chiba</span></div><div class="log-right mono"><strong>2-3</strong><span style="color:var(--muted); font-size:11.5px;">Japanese J1 League</span></div></div><div class="log-row lr-l"><div class="log-left"><span class="badge b-red">패</span><span class="mono">12/13</span><span class="ha-tag">원</span><span>Sanfrecce Hiroshima</span></div><div class="log-right mono"><strong>1-3</strong><span style="color:var(--muted); font-size:11.5px;">Japanese J1 League</span></div></div></div></div>
+        <div class="card"><div class="card-title">FC마치다 젤비아 최근 8경기 (3승 5무 0패 · 12득 3실)</div><div class="form-strip"><span class="form-pill fp-w">승</span><span class="form-pill fp-d">무</span><span class="form-pill fp-d">무</span><span class="form-pill fp-d">무</span><span class="form-pill fp-d">무</span><span class="form-pill fp-w">승</span><span class="form-pill fp-d">무</span><span class="form-pill fp-w">승</span></div><div class="log-list tnum"><div class="log-row lr-w"><div class="log-left"><span class="badge b-green">승</span><span class="mono">10/21</span><span class="ha-tag">원</span><span>Shimizu S-Pulse</span></div><div class="log-right mono"><strong>5-0</strong><span style="color:var(--muted); font-size:11.5px;">Japanese J1 League</span></div></div><div class="log-row lr-d"><div class="log-left"><span class="badge b-orange">무</span><span class="mono">10/24</span><span class="ha-tag">원</span><span>Vissel Kobe</span></div><div class="log-right mono"><strong>0-0</strong><span style="color:var(--muted); font-size:11.5px;">Japanese J1 League</span></div></div><div class="log-row lr-d"><div class="log-left"><span class="badge b-orange">무</span><span class="mono">11/01</span><span class="ha-tag">홈</span><span>Gamba Osaka</span></div><div class="log-right mono"><strong>0-0</strong><span style="color:var(--muted); font-size:11.5px;">Japanese J1 League</span></div></div><div class="log-row lr-d"><div class="log-left"><span class="badge b-orange">무</span><span class="mono">11/08</span><span class="ha-tag">홈</span><span>Sanfrecce Hiroshima</span></div><div class="log-right mono"><strong>0-0</strong><span style="color:var(--muted); font-size:11.5px;">Japanese J1 League</span></div></div><div class="log-row lr-d"><div class="log-left"><span class="badge b-orange">무</span><span class="mono">11/21</span><span class="ha-tag">홈</span><span>V-Varen Nagasaki</span></div><div class="log-right mono"><strong>0-0</strong><span style="color:var(--muted); font-size:11.5px;">Japanese J1 League</span></div></div><div class="log-row lr-w"><div class="log-left"><span class="badge b-green">승</span><span class="mono">11/29</span><span class="ha-tag">홈</span><span>Tokyo Verdy 1969</span></div><div class="log-right mono"><strong>4-1</strong><span style="color:var(--muted); font-size:11.5px;">Japanese J1 League</span></div></div><div class="log-row lr-d"><div class="log-left"><span class="badge b-orange">무</span><span class="mono">12/06</span><span class="ha-tag">홈</span><span>Fagiano Okayama</span></div><div class="log-right mono"><strong>1-1</strong><span style="color:var(--muted); font-size:11.5px;">Japanese J1 League</span></div></div><div class="log-row lr-w"><div class="log-left"><span class="badge b-green">승</span><span class="mono">12/12</span><span class="ha-tag">원</span><span>Cerezo Osaka</span></div><div class="log-right mono"><strong>2-1</strong><span style="color:var(--muted); font-size:11.5px;">Japanese J1 League</span></div></div></div></div>
+      </div>
+      <div class="footnote"><strong>최근 24개월 맞대결:</strong> 2026-03-18 @ Machida Zelvia 3-0 (A기준) · 2026-05-03 vs Machida Zelvia 1-1 (H기준)</div>
+
+      <h3 class="step-h3"><span class="step-num mono">STEP 04</span> 결장자 교차 검증 (핵심·주전 vs 장기·비주전 분리)</h3>
+      <div class="card-title" style="margin:8px 0 6px;">A. 핵심·주전 결장 및 출전 변수</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>팀</th><th>선수 (포지션)</th><th>구분</th><th>영향도</th><th>대체자 공백</th><th>검증</th></tr>
+          </thead>
+          <tbody><tr class="r-accent-orange"><td>가시마 앤틀러스</td><td><strong>Yuma Suzuki(다리의심·뇌진탕검진▲)</strong> (공격)</td><td><span class="badge b-orange">▲ 엇갈림</span></td><td class="mono">영향도 0.06</td><td>대체자 공백: <strong>중</strong></td><td><span class="badge b-orange">▲ 사후 채점</span></td></tr></tbody>
+        </table>
+      </div>
+
+      <div class="card-title" style="margin:12px 0 6px;">B. 장기 결장 · 로테이션 · 비주전 (1인 1행 개별 명단)</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>팀</th><th>선수 (포지션)</th><th>구분</th><th>영향도</th><th>대체자 공백</th></tr>
+          </thead>
+          <tbody><tr><td colspan="5" style="color:var(--muted);">추가 장기 결장·비주전 명단 없음</td></tr></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">결장·로테이션 교차 확인 상세</div>
+        <p>가시마 핵심 FW 스즈키 유마(리그 1,369분 1골 6도움)가 12/13 히로시마전 61분 상대 GK와 충돌 후 교체, 다리 부상 및 뇌진탕 의심으로 마치다전 결장 가능성(스포니치/오니키 감독 12/14 발언▲). 마치다는 구로다 감독이 부상자 속출을 언급하고 12/14 완전 비공개 훈련 진행(개별 결장자 비공개).</p>
+      </div>
+
+      <h3 class="step-h3"><span class="step-num mono">STEP 05</span> 여론 · 대중의 착시 vs 데이터 반전 · 내 최종 판단</h3>
+      <div class="card" style="margin-bottom:10px;">
+        <div class="card-title">현지 · 국내 여론 및 시장 시선</div>
+        <p>가시마 홈과 득점 선두 레오 세아라(13골), 3월 맞대결 3-0 대승 기억에 주목하는 시선과 달리, 현지에서는 가시마의 부상·부진과 마치다의 올 시즌 원정 무패(6승 2무·4실점) 및 가랑비(9°C) 변수를 경계.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card" style="border-top:2px solid var(--orange);">
+          <div class="card-title" style="color:var(--orange);">대중의 착시 (Crowd Illusion)</div>
+          <p>가시마의 홈 강세와 리그 득점 1위 레오 세아라, 3월 맞대결 3-0 대승 기록만 보고 가시마 반등이나 다득점 난타전을 기대하는 시선.</p>
+        </div>
+        <div class="card" style="border-top:2px solid var(--green);">
+          <div class="card-title" style="color:var(--green);">데이터 반전 (Data Reversal)</div>
+          <p>가시마는 최근 5경기 무승에 핵심 연계 축 스즈키 유마(6도움)마저 결장 위기인 반면, 3위 마치다는 올 시즌 원정 8경기 무패(6승 2무)에 단 4실점만 허용한 리그 최강 원정 수비 팀.</p>
+        </div>
+      </div>
+      <div class="card" style="border-top:2px solid var(--red); margin-bottom:12px;">
+        <div class="card-title" style="color:var(--red);">확인 못 한 것 (블라인드 스팟)</div>
+        <p>스즈키 유마 최종 출전 여부 및 마치다 비공개 훈련 부상자 개별 명단(경기 2시간 전 17:00 KST 공식 선발 발표로 최종 확인 가능).</p>
+      </div>
+
+      <div class="decision-panel no-print" data-call-id="m2" data-label="가시마 앤틀러스 vs FC마치다 젤비아">
+        <div class="decision-q">자가 점검: 17시 공식 선발에서 스즈키 유마 결장과 마치다 부상 공백을 확인하기 전에는 선진입 금지, 라인업 확정 후 재계산 필수.</div>
+        <div class="decision-controls">
+          <button type="button" class="call-btn" data-st="enter">✅ 진입 확정</button>
+          <button type="button" class="call-btn" data-st="reduce">⚠️ 유닛 축소</button>
+          <button type="button" class="call-btn" data-st="pass">⛔ 보류·패스</button>
+          <input type="number" class="call-unit mono" step="0.5" min="0" value="1.0" aria-label="유닛" />
+          <input type="text" class="call-memo" placeholder="내 최종 메모 (예: 17시 라인업 확인 후 결정)" />
+        </div>
+      </div>
+    </section>
+
+
+    <section id="sec-m3" class="doc-section">
+      <div class="match-header">
+        <div class="match-meta-top">
+          <span class="match-kicker mono">MATCH 03 · 2026-12-16 19:00 · 일본 J1리그</span>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <span class="badge b-muted">전 마켓 패스 / 보류</span>
+            <span class="badge b-orange">트랙 B (컵/비주류)</span>
+            <span class="badge b-green">라인업 확정 가능(Y)</span>
+            <span class="badge b-muted">정보 충분도: 중</span>
+          </div>
+        </div>
+        <div class="match-title">감바 오사카 vs 가시와 레이솔</div>
+        <div class="match-env">Suita City Football Stadium (주심: 미확인) · 반대 리스크 2건</div>
+      </div>
+
+      <h3 class="step-h3"><span class="step-num mono">STEP 01</span> 핵심 결론 · 진입 기준 &amp; 퀀트 실측</h3>
+      <div class="quant-db-bar tnum">
+        <div>
+          <div style="font-size:11.5px; color:var(--blue); font-weight:700; margin-bottom:3px;">퀀트 엔진 실측 — 최상위 참고 마켓 (핸디캡 1.0 승 · 배당 1.80 · 트랙B(45/35/20))</div>
+          <div class="mono" style="font-size:14px; font-weight:700; color:var(--text);">피나클 공정확률 51.99% → 최종보정확률 <span style="color:var(--blue);">58.52%</span> <span style="font-size:12px; color:var(--muted); font-weight:500;">(원시모델 66.50%)</span></div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px;"><span class="badge b-green mono">EV +5.34%</span><span class="badge b-orange mono">LV -6.42%</span><span class="badge b-muted">권장 0.0U (패스 · 컷오프 미달)</span></div>
+      </div>
+
+      <details class="box">
+        <summary>
+          <span>💡 용어·지표 해석 가이드 (LV -6.42% vs EV +5.34% 쉽게 읽기)</span>
+          <span style="font-size:12px; color:var(--muted);">펼치기 ▾</span>
+        </summary>
+        <div class="details-body">
+          <ul class="clean-list">
+            <li><strong>피나클 공정확률:</strong> 세계 최대 샤프 시장인 피나클 배당에서 수수료를 제거한 순수 시장 확률.</li>
+            <li><strong>피나클 역산(내재λ):</strong> 피나클에 베트맨과 같은 핸디캡/기준점이 없을 때, 피나클 승무패·언오버 배당에서 양 팀 기대득점(λ)을 역산해 변환한 공정확률.</li>
+            <li><strong>LV (Line Value · 시장 괴리율):</strong> 우리 분석을 빼고 순수 시장 확률만으로 베트맨 배당에 걸었을 때의 가격 유리함. <code>+</code>면 베트맨 가격표 자체가 싼 구간(S-Alert).</li>
+            <li><strong>EV (Expected Value · 기대수익률):</strong> 우리 최종보정확률 기준 기대수익률. 플러스(+)라도 이종 리그 컵·정보 부족·LV 기준 미달이면 엔진이 자동 패스.</li>
+          </ul>
+        </div>
+      </details>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-title">진입 마지노선 (보정확률 기준)</div>
+          <p class="mono">손익분기 <strong>1.71</strong> · +2% EV 컷 <strong>1.74</strong></p>
+          <p>기준 배당 미만으로 하락 시 기대값 훼손.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">엔진·검수 종합 결론</div>
+          <p>고이즈미 이탈로 감바 버티기·저득점 변수가 커졌지만 베트맨 배당(LV -6.4% 이하)의 가성비가 떨어져 패스, 17시 선발 확인 후 변동만 체크.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Kill Switch (진입 취소 트리거)</div>
+          <p style="color:var(--red);"><strong>⛔</strong> 라인업 확정 가능 여부(Y) 및 미확인 변수(감바 기존 수비 부상자(한다·미우라 등)의 복귀 여부 및 가시와 고이즈미 대체 선발(17:00 KST 공식 라인업 확인 가능).) 확인 전 무리한 선진입 금지.</p>
+        </div>
+      </div>
+
+      <h3 class="step-h3"><span class="step-num mono">STEP 02</span> 시장 가격 · 전 마켓 퀀트 검증</h3>
+      <div class="table-wrap">
+        <table class="tnum">
+          <thead>
+            <tr>
+              <th>번호</th><th>마켓</th><th>픽</th><th>베트맨 배당</th><th>피나클 참고</th>
+              <th>공정확률</th><th>원시모델</th><th>보정확률</th><th>EV</th><th>LV</th><th>판정</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class=""><td class="mono">9201</td><td>일반</td><td><strong>승</strong></td><td class="mono"><strong>3.30</strong></td><td class="mono">3.60</td><td class="mono">26.75%</td><td class="mono" style="color:var(--muted);">36.69%</td><td class="mono" style="color:var(--blue);">31.22%</td><td class="mono"><span style="color:var(--green);">+3.03%</span></td><td class="mono"><span style="color:var(--muted);">-11.74%</span></td><td><span class="badge b-muted">패스</span></td></tr><tr class=""><td class="mono">9201</td><td>일반</td><td><strong>무</strong></td><td class="mono"><strong>3.50</strong></td><td class="mono">3.95</td><td class="mono">24.38%</td><td class="mono" style="color:var(--muted);">29.81%</td><td class="mono" style="color:var(--blue);">26.82%</td><td class="mono"><span style="color:var(--muted);">-6.12%</span></td><td class="mono"><span style="color:var(--muted);">-14.68%</span></td><td><span class="badge b-muted">패스</span></td></tr><tr class=""><td class="mono">9201</td><td>일반</td><td><strong>패</strong></td><td class="mono"><strong>1.74</strong></td><td class="mono">1.97</td><td class="mono">48.88%</td><td class="mono" style="color:var(--muted);">33.50%</td><td class="mono" style="color:var(--blue);">41.96%</td><td class="mono"><span style="color:var(--muted);">-27.00%</span></td><td class="mono"><span style="color:var(--muted);">-14.95%</span></td><td><span class="badge b-muted">패스</span></td></tr><tr class="r-slate"><td class="mono">9202</td><td>핸디캡 1.0</td><td><strong>승</strong></td><td class="mono"><strong>1.80</strong></td><td class="mono">피나클 역산(내재λ)</td><td class="mono">51.99%</td><td class="mono" style="color:var(--muted);">66.50%</td><td class="mono" style="color:var(--blue);">58.52%</td><td class="mono"><span style="color:var(--green);">+5.34%</span></td><td class="mono"><span style="color:var(--muted);">-6.42%</span></td><td><span class="badge b-muted">패스 (최상위)</span></td></tr><tr class=""><td class="mono">9202</td><td>핸디캡 1.0</td><td><strong>무</strong></td><td class="mono">3.45 → <strong>3.30</strong></td><td class="mono">피나클 역산(내재λ)</td><td class="mono">21.81%</td><td class="mono" style="color:var(--muted);">18.69%</td><td class="mono" style="color:var(--blue);">20.40%</td><td class="mono"><span style="color:var(--muted);">-32.67%</span></td><td class="mono"><span style="color:var(--muted);">-28.04%</span></td><td><span class="badge b-muted">패스</span></td></tr><tr class=""><td class="mono">9202</td><td>핸디캡 1.0</td><td><strong>패</strong></td><td class="mono">3.15 → <strong>3.30</strong></td><td class="mono">피나클 역산(내재λ)</td><td class="mono">26.21%</td><td class="mono" style="color:var(--muted);">14.81%</td><td class="mono" style="color:var(--blue);">21.08%</td><td class="mono"><span style="color:var(--muted);">-30.45%</span></td><td class="mono"><span style="color:var(--muted);">-13.52%</span></td><td><span class="badge b-muted">패스</span></td></tr><tr class=""><td class="mono">9203</td><td>언더오버 2.5</td><td><strong>언더</strong></td><td class="mono"><strong>2.00</strong></td><td class="mono">2.06 (기준 2.75)</td><td class="mono">46.47%</td><td class="mono" style="color:var(--muted);">54.41%</td><td class="mono" style="color:var(--blue);">50.04%</td><td class="mono"><span style="color:var(--green);">+0.09%</span></td><td class="mono"><span style="color:var(--muted);">-7.05%</span></td><td><span class="badge b-muted">패스</span></td></tr><tr class=""><td class="mono">9203</td><td>언더오버 2.5</td><td><strong>오버</strong></td><td class="mono"><strong>1.54</strong></td><td class="mono">1.83 (기준 2.75)</td><td class="mono">53.53%</td><td class="mono" style="color:var(--muted);">45.59%</td><td class="mono" style="color:var(--blue);">49.96%</td><td class="mono"><span style="color:var(--muted);">-23.07%</span></td><td class="mono"><span style="color:var(--muted);">-17.57%</span></td><td><span class="badge b-muted">패스</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="step-h3"><span class="step-num mono">STEP 03</span> 일정 · 폼 &amp; xG 흐름 · 최근 8경기</h3>
+      <div class="table-wrap">
+        <table class="tnum">
+          <thead>
+            <tr><th>항목</th><th>감바 오사카 (홈)</th><th>가시와 레이솔 (원정)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>홈/원정 평균 득실</td>
+              <td class="mono">홈 1.32득 / 1.21실</td>
+              <td class="mono">원정 1.56득 / 1.39실</td>
+            </tr>
+            <tr>
+              <td>시즌 평균 득실</td>
+              <td class="mono">1.32득 / 1.34실</td>
+              <td class="mono">1.63득 / 1.29실</td>
+            </tr>
+            <tr>
+              <td>최근 5G 평균 npxG / npxGA</td>
+              <td class="mono">1.00 / 1.00</td>
+              <td class="mono">1.20 / 0.60</td>
+            </tr>
+            <tr>
+              <td>휴식일 · 최근 14일 일정</td>
+              <td class="mono"><strong>4.1일</strong> · 14일간 2경기</td>
+              <td class="mono"><strong>3.2일</strong> · 14일간 2경기</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card" style="margin-bottom:12px;">
+        <div class="card-title">동기 · 일정 · 피로도 정성 분석</div>
+        <p>감바는 16위(19점)로 18위 강등권(도쿄 베르디 18점)과 단 1점 차 생존 경쟁 중이며 최근 홈 2경기 연속 무실점(0-0, 1-0). 가시와는 2위(38점)로 선두 추격 동기 강하나 휴식일 3.2일로 감바(4.1일)보다 짧고 최근 24개월 맞대결 2승 1무(5-0, 1-0, 르방컵 3-3) 우세.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card"><div class="card-title">감바 오사카 최근 8경기 (3승 3무 2패 · 9득 8실)</div><div class="form-strip"><span class="form-pill fp-w">승</span><span class="form-pill fp-d">무</span><span class="form-pill fp-d">무</span><span class="form-pill fp-l">패</span><span class="form-pill fp-l">패</span><span class="form-pill fp-w">승</span><span class="form-pill fp-d">무</span><span class="form-pill fp-w">승</span></div><div class="log-list tnum"><div class="log-row lr-w"><div class="log-left"><span class="badge b-green">승</span><span class="mono">10/21</span><span class="ha-tag">원</span><span>Avispa Fukuoka</span></div><div class="log-right mono"><strong>2-1</strong><span style="color:var(--muted); font-size:11.5px;">Japanese J1 League</span></div></div><div class="log-row lr-d"><div class="log-left"><span class="badge b-orange">무</span><span class="mono">10/24</span><span class="ha-tag">홈</span><span>Kyoto Sanga</span></div><div class="log-right mono"><strong>2-2</strong><span style="color:var(--muted); font-size:11.5px;">Japanese J1 League</span></div></div><div class="log-row lr-d"><div class="log-left"><span class="badge b-orange">무</span><span class="mono">11/01</span><span class="ha-tag">원</span><span>Machida Zelvia</span></div><div class="log-right mono"><strong>0-0</strong><span style="color:var(--muted); font-size:11.5px;">Japanese J1 League</span></div></div><div class="log-row lr-l"><div class="log-left"><span class="badge b-red">패</span><span class="mono">11/08</span><span class="ha-tag">홈</span><span>Cerezo Osaka</span></div><div class="log-right mono"><strong>2-3</strong><span style="color:var(--muted); font-size:11.5px;">Japanese J1 League</span></div></div><div class="log-row lr-l"><div class="log-left"><span class="badge b-red">패</span><span class="mono">11/21</span><span class="ha-tag">홈</span><span>Fagiano Okayama</span></div><div class="log-right mono"><strong>0-1</strong><span style="color:var(--muted); font-size:11.5px;">Japanese J1 League</span></div></div><div class="log-row lr-w"><div class="log-left"><span class="badge b-green">승</span><span class="mono">11/29</span><span class="ha-tag">원</span><span>Kawasaki Frontale</span></div><div class="log-right mono"><strong>2-1</strong><span style="color:var(--muted); font-size:11.5px;">Japanese J1 League</span></div></div><div class="log-row lr-d"><div class="log-left"><span class="badge b-orange">무</span><span class="mono">12/06</span><span class="ha-tag">홈</span><span>Yokohama F. Marinos</span></div><div class="log-right mono"><strong>0-0</strong><span style="color:var(--muted); font-size:11.5px;">Japanese J1 League</span></div></div><div class="log-row lr-w"><div class="log-left"><span class="badge b-green">승</span><span class="mono">12/12</span><span class="ha-tag">홈</span><span>Tokyo Verdy 1969</span></div><div class="log-right mono"><strong>1-0</strong><span style="color:var(--muted); font-size:11.5px;">Japanese J1 League</span></div></div></div></div>
+        <div class="card"><div class="card-title">가시와 레이솔 최근 8경기 (5승 2무 1패 · 13득 5실)</div><div class="form-strip"><span class="form-pill fp-d">무</span><span class="form-pill fp-w">승</span><span class="form-pill fp-w">승</span><span class="form-pill fp-w">승</span><span class="form-pill fp-l">패</span><span class="form-pill fp-w">승</span><span class="form-pill fp-w">승</span><span class="form-pill fp-d">무</span></div><div class="log-list tnum"><div class="log-row lr-d"><div class="log-left"><span class="badge b-orange">무</span><span class="mono">10/21</span><span class="ha-tag">원</span><span>FC Tokyo</span></div><div class="log-right mono"><strong>0-0</strong><span style="color:var(--muted); font-size:11.5px;">Japanese J1 League</span></div></div><div class="log-row lr-w"><div class="log-left"><span class="badge b-green">승</span><span class="mono">10/24</span><span class="ha-tag">원</span><span>Kashima Antlers</span></div><div class="log-right mono"><strong>3-2</strong><span style="color:var(--muted); font-size:11.5px;">Japanese J1 League</span></div></div><div class="log-row lr-w"><div class="log-left"><span class="badge b-green">승</span><span class="mono">10/31</span><span class="ha-tag">홈</span><span>Urawa Red Diamonds</span></div><div class="log-right mono"><strong>4-0</strong><span style="color:var(--muted); font-size:11.5px;">Japanese J1 League</span></div></div><div class="log-row lr-w"><div class="log-left"><span class="badge b-green">승</span><span class="mono">11/07</span><span class="ha-tag">홈</span><span>Kawasaki Frontale</span></div><div class="log-right mono"><strong>2-1</strong><span style="color:var(--muted); font-size:11.5px;">Japanese J1 League</span></div></div><div class="log-row lr-l"><div class="log-left"><span class="badge b-red">패</span><span class="mono">11/20</span><span class="ha-tag">홈</span><span>JEF United Ichihara-Chiba</span></div><div class="log-right mono"><strong>0-1</strong><span style="color:var(--muted); font-size:11.5px;">Japanese J1 League</span></div></div><div class="log-row lr-w"><div class="log-left"><span class="badge b-green">승</span><span class="mono">11/28</span><span class="ha-tag">홈</span><span>Sanfrecce Hiroshima</span></div><div class="log-right mono"><strong>3-1</strong><span style="color:var(--muted); font-size:11.5px;">Japanese J1 League</span></div></div><div class="log-row lr-w"><div class="log-left"><span class="badge b-green">승</span><span class="mono">12/06</span><span class="ha-tag">홈</span><span>Avispa Fukuoka</span></div><div class="log-right mono"><strong>1-0</strong><span style="color:var(--muted); font-size:11.5px;">Japanese J1 League</span></div></div><div class="log-row lr-d"><div class="log-left"><span class="badge b-orange">무</span><span class="mono">12/13</span><span class="ha-tag">원</span><span>Fagiano Okayama</span></div><div class="log-right mono"><strong>0-0</strong><span style="color:var(--muted); font-size:11.5px;">Japanese J1 League</span></div></div></div></div>
+      </div>
+      <div class="footnote"><strong>최근 24개월 맞대결:</strong> 최근 24개월 맞대결 기록 없음</div>
+
+      <h3 class="step-h3"><span class="step-num mono">STEP 04</span> 결장자 교차 검증 (핵심·주전 vs 장기·비주전 분리)</h3>
+      <div class="card-title" style="margin:8px 0 6px;">A. 핵심·주전 결장 및 출전 변수</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>팀</th><th>선수 (포지션)</th><th>구분</th><th>영향도</th><th>대체자 공백</th><th>검증</th></tr>
+          </thead>
+          <tbody><tr class="r-accent-orange"><td>감바 오사카</td><td><strong>Welton(허벅지·11월초[장기])</strong> (공격)</td><td><span class="badge b-orange">[장기·핵심]</span></td><td class="mono">영향도 0.07</td><td>대체자 공백: <strong>중</strong></td><td><span class="badge b-green">✔ 장기 반영</span></td></tr><tr class="r-accent-orange"><td>감바 오사카</td><td><strong>Eli Adams(ACL·11/22[장기])</strong> (공격)</td><td><span class="badge b-orange">[장기·핵심]</span></td><td class="mono">영향도 0.05</td><td>대체자 공백: <strong>중</strong></td><td><span class="badge b-green">✔ 장기 반영</span></td></tr><tr class="r-accent-orange"><td>감바 오사카</td><td><strong>Daichi Hayashi(반월판·12/7[장기])</strong> (공격)</td><td><span class="badge b-orange">[장기·핵심]</span></td><td class="mono">영향도 0.05</td><td>대체자 공백: <strong>중</strong></td><td><span class="badge b-green">✔ 장기 반영</span></td></tr><tr class="r-accent-red"><td>가시와 레이솔</td><td><strong>Yoshio Koizumi(경고누적·공식출장정지)</strong> (미드필더)</td><td><span class="badge b-red">[신규·핵심]</span></td><td class="mono">영향도 0.07</td><td>대체자 공백: <strong>상</strong></td><td><span class="badge b-green">✔ 교차 확인</span></td></tr></tbody>
+        </table>
+      </div>
+
+      <div class="card-title" style="margin:12px 0 6px;">B. 장기 결장 · 로테이션 · 비주전 (1인 1행 개별 명단)</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>팀</th><th>선수 (포지션)</th><th>구분</th><th>영향도</th><th>대체자 공백</th></tr>
+          </thead>
+          <tbody><tr><td colspan="5" style="color:var(--muted);">추가 장기 결장·비주전 명단 없음</td></tr></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">결장·로테이션 교차 확인 상세</div>
+        <p>가시와 핵심 MF 고이즈미 요시오(리그 16선발 1,392분 4골 5도움·FotMob 7.71)가 12/13 오카야마전 경고로 12/16 감바전 공식 출전 정지(J리그 12/14 공식 발표). 감바는 웰통(11/9)·애덤스(11/22)·하야시(12/7) 등 공격진 장기 부상자 다수(최근 경기 선반영), 한다·미우라·아라키 등 추가 부상 리스트 존재(Forebet 단독?).</p>
+      </div>
+
+      <h3 class="step-h3"><span class="step-num mono">STEP 05</span> 여론 · 대중의 착시 vs 데이터 반전 · 내 최종 판단</h3>
+      <div class="card" style="margin-bottom:10px;">
+        <div class="card-title">현지 · 국내 여론 및 시장 시선</div>
+        <p>해외 팁스터·대중은 순위 차(2위 vs 16위)와 직전 원정 5-0 대승 기록으로 가시와 승·오버에 쏠려 있으나, 가시와 공격 전개의 축 고이즈미 결장과 감바의 강등권 수비 전환(최근 홈 2경기 0실점)이 핵심 반전 변수.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card" style="border-top:2px solid var(--orange);">
+          <div class="card-title" style="color:var(--orange);">대중의 착시 (Crowd Illusion)</div>
+          <p>리그 2위 가시와가 원정 5-0 대승의 기억을 살려 강등권 16위 감바를 상대로 손쉽게 다득점 승리를 거둘 것이라는 시선.</p>
+        </div>
+        <div class="card" style="border-top:2px solid var(--green);">
+          <div class="card-title" style="color:var(--green);">데이터 반전 (Data Reversal)</div>
+          <p>가시와는 핵심 플레이메이커 고이즈미 요시오(16선발 4골 5도움)가 경고 누적으로 공식 결장하고 휴식도 3.2일로 짧은 반면, 감바는 강등권 탈출을 위해 최근 홈 2경기 연속 무실점(0-0, 1-0)으로 걸어 잠그는 중.</p>
+        </div>
+      </div>
+      <div class="card" style="border-top:2px solid var(--red); margin-bottom:12px;">
+        <div class="card-title" style="color:var(--red);">확인 못 한 것 (블라인드 스팟)</div>
+        <p>감바 기존 수비 부상자(한다·미우라 등)의 복귀 여부 및 가시와 고이즈미 대체 선발(17:00 KST 공식 라인업 확인 가능).</p>
+      </div>
+
+      <div class="decision-panel no-print" data-call-id="m3" data-label="감바 오사카 vs 가시와 레이솔">
+        <div class="decision-q">자가 점검: 고이즈미 이탈로 감바 버티기·저득점 변수가 커졌지만 베트맨 배당(LV -6.4% 이하)의 가성비가 떨어져 패스, 17시 선발 확인 후 변동만 체크.</div>
+        <div class="decision-controls">
+          <button type="button" class="call-btn" data-st="enter">✅ 진입 확정</button>
+          <button type="button" class="call-btn" data-st="reduce">⚠️ 유닛 축소</button>
+          <button type="button" class="call-btn" data-st="pass">⛔ 보류·패스</button>
+          <input type="number" class="call-unit mono" step="0.5" min="0" value="1.0" aria-label="유닛" />
+          <input type="text" class="call-memo" placeholder="내 최종 메모 (예: 17시 라인업 확인 후 결정)" />
+        </div>
+      </div>
+    </section>
+
+
+    <section id="sec-audit" class="doc-section" style="border-bottom:none;">
+      <h2 class="sec-h2">회차 포트폴리오 검열 (규칙 14 · 블라인드 스팟 · 충돌 항목)</h2>
+      <h3 class="step-h3"><span class="step-num mono">규칙 14</span> 세부 요인 방향 대조표</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>경기</th><th>픽</th><th>데이터 반전 / 우호 요인</th><th>대중 착시 / 반대·미확인 요인</th><th>판단</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>맨체스터 시티-브래드퍼드 시티</strong></td><td><span class="badge b-muted">패스/보류</span></td><td>브래드퍼드도 주전 미드필더 사르세빅(퇴장)과 컵 주전 랩슬리(경고 누적) 등 총 6명이 이탈했고, 맨시티는 포든·셰르키 등 주전 탈환 의지가 강한 1.5군 공격진이 선발 출격할 전망.</td><td>최근 8경기 1승에 3-3 난타전을 치른 맨시티가 로테이션까지 돌리니, 3부리그 9경기 무패 브래드퍼드가 핸디캡에서 무난히 버틸 것이라는 기대감.</td><td><span class="badge b-muted">진입 보류</span></td></tr>
+<tr><td><strong>가시마 앤틀러스-FC마치다 젤비아</strong></td><td><span class="badge b-muted">패스/보류</span></td><td>가시마는 최근 5경기 무승에 핵심 연계 축 스즈키 유마(6도움)마저 결장 위기인 반면, 3위 마치다는 올 시즌 원정 8경기 무패(6승 2무)에 단 4실점만 허용한 리그 최강 원정 수비 팀.</td><td>가시마의 홈 강세와 리그 득점 1위 레오 세아라, 3월 맞대결 3-0 대승 기록만 보고 가시마 반등이나 다득점 난타전을 기대하는 시선.</td><td><span class="badge b-muted">진입 보류</span></td></tr>
+<tr><td><strong>감바 오사카-가시와 레이솔</strong></td><td><span class="badge b-muted">패스/보류</span></td><td>가시와는 핵심 플레이메이커 고이즈미 요시오(16선발 4골 5도움)가 경고 누적으로 공식 결장하고 휴식도 3.2일로 짧은 반면, 감바는 강등권 탈출을 위해 최근 홈 2경기 연속 무실점(0-0, 1-0)으로 걸어 잠그는 중.</td><td>리그 2위 가시와가 원정 5-0 대승의 기억을 살려 강등권 16위 감바를 상대로 손쉽게 다득점 승리를 거둘 것이라는 시선.</td><td><span class="badge b-muted">진입 보류</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">경기별 확인 못 한 것 (블라인드 스팟)</div>
+          <ul class="clean-list"><li><strong>맨체스터 시티 vs 브래드퍼드 시티:</strong> 맨시티 실제 로테이션 폭(04:00 KST 라인업 발표), 브래드퍼드 부상자 4명의 정확한 시즌 선발 수 및 랩슬리 징계 최종 적용 여부(▲).</li>
+<li><strong>가시마 앤틀러스 vs FC마치다 젤비아:</strong> 스즈키 유마 최종 출전 여부 및 마치다 비공개 훈련 부상자 개별 명단(경기 2시간 전 17:00 KST 공식 선발 발표로 최종 확인 가능).</li>
+<li><strong>감바 오사카 vs 가시와 레이솔:</strong> 감바 기존 수비 부상자(한다·미우라 등)의 복귀 여부 및 가시와 고이즈미 대체 선발(17:00 KST 공식 라인업 확인 가능).</li></ul>
+        </div>
+        <div class="card">
+          <div class="card-title">정보원 충돌(▲) 사후 채점 대기</div>
+          <ul class="clean-list"><li><strong>맨체스터 시티 vs 브래드퍼드 시티</strong> — George Lapslie(경고누적▲) (미드필더)</li>
+<li><strong>가시마 앤틀러스 vs FC마치다 젤비아</strong> — Yuma Suzuki(다리의심·뇌진탕검진▲) (공격)</li></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>베트맨 260148회차 마스터 분석 리포트 v5.1 FINAL · 자동 생성 리포트</span>
+    <span class="mono">Zero-CDN Standalone HTML5 · Dark Mode Default</span>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">복사되었습니다.</div>
+
+  <script>
+    (function () {
+      const memStore = {};
+      function safeGet(k, fb) { try { const v = localStorage.getItem(k); return v !== null ? v : fb; } catch (e) { return memStore[k] !== undefined ? memStore[k] : fb; } }
+      function safeSet(k, v) { memStore[k] = v; try { localStorage.setItem(k, v); } catch (e) {} }
+
+      const THEME_KEY = 'betman_260148_v51_theme';
+      const CALL_KEY = 'betman_260148_v51_calls';
+      const MATCH_IDS = ["m1", "m2", "m3"];
+
+      const htmlEl = document.documentElement;
+      const themeBtn = document.getElementById('btn-theme');
+      function applyTheme(t) {
+        htmlEl.setAttribute('data-theme', t);
+        if (themeBtn) themeBtn.textContent = t === 'dark' ? '☀️ 라이트' : '🌙 다크';
+        safeSet(THEME_KEY, t);
+      }
+      applyTheme(safeGet(THEME_KEY, 'dark'));
+      if (themeBtn) themeBtn.addEventListener('click', function () { applyTheme(htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); });
+
+      const tabs = document.querySelectorAll('.nav-tab');
+      const sections = document.querySelectorAll('.doc-section');
+      function filterSection(targetId) {
+        tabs.forEach(function (t) { t.classList.toggle('active', t.getAttribute('data-filter') === targetId); });
+        sections.forEach(function (s) { s.classList.toggle('is-hidden', targetId !== 'all' && s.id !== targetId); });
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+      }
+      tabs.forEach(function (t) { t.addEventListener('click', function () { filterSection(t.getAttribute('data-filter')); }); });
+      document.querySelectorAll('[data-jump]').forEach(function (row) {
+        row.addEventListener('click', function () {
+          const el = document.getElementById(row.getAttribute('data-jump'));
+          if (el) { filterSection('all'); setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30); }
+        });
+      });
+
+      const printBtn = document.getElementById('btn-print');
+      if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
+
+      const livePill = document.getElementById('live-pill');
+      const copyBtn = document.getElementById('btn-copy');
+      const toastEl = document.getElementById('toast');
+      const panels = document.querySelectorAll('[data-call-id]');
+      let calls = {};
+      try { calls = JSON.parse(safeGet(CALL_KEY, '{}')) || {}; } catch (e) { calls = {}; }
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+      }
+      function renderBadge(c) {
+        if (!c || !c.status) return '<span class="badge b-muted">미선택</span>';
+        if (c.status === 'enter') return '<span class="badge b-green">진입 ' + Number(c.units || 0).toFixed(1) + 'U</span>';
+        if (c.status === 'reduce') return '<span class="badge b-orange">축소 ' + Number(c.units || 0).toFixed(1) + 'U</span>';
+        return '<span class="badge b-red">패스</span>';
+      }
+      function syncUI() {
+        let count = 0, totalU = 0;
+        Object.keys(calls).forEach(function (id) {
+          const c = calls[id];
+          if (c && (c.status === 'enter' || c.status === 'reduce')) { count += 1; totalU += Number(c.units || 0); }
+        });
+        if (livePill) livePill.textContent = '내 선택: ' + count + '건 · ' + totalU.toFixed(1) + 'U';
+        MATCH_IDS.forEach(function (id) {
+          const b = renderBadge(calls[id]);
+          const c1 = document.querySelector('[data-summary-match="' + id + '"]');
+          const c2 = document.querySelector('[data-summary-match="' + id + '-sub"]');
+          if (c1) c1.innerHTML = b;
+          if (c2) c2.innerHTML = b;
+        });
+      }
+      function renderBtns(panel, st) {
+        panel.querySelectorAll('.call-btn').forEach(function (btn) {
+          btn.classList.remove('active-enter', 'active-reduce', 'active-pass');
+          if (btn.getAttribute('data-st') === st) btn.classList.add('active-' + st);
+        });
+      }
+      panels.forEach(function (panel) {
+        const id = panel.getAttribute('data-call-id');
+        const uEl = panel.querySelector('.call-unit');
+        const mEl = panel.querySelector('.call-memo');
+        if (calls[id]) {
+          if (calls[id].units !== undefined && uEl) uEl.value = calls[id].units;
+          if (calls[id].memo !== undefined && mEl) mEl.value = calls[id].memo;
+          renderBtns(panel, calls[id].status);
+        }
+        panel.querySelectorAll('.call-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const st = btn.getAttribute('data-st');
+            const next = (calls[id] && calls[id].status === st) ? null : st;
+            calls[id] = { status: next, units: uEl ? Number(uEl.value || 0) : 1.0, memo: mEl ? mEl.value : '' };
+            renderBtns(panel, next); safeSet(CALL_KEY, JSON.stringify(calls)); syncUI();
+          });
+        });
+        if (uEl) uEl.addEventListener('input', function () { calls[id] = { status: calls[id] ? calls[id].status : null, units: Number(uEl.value || 0), memo: mEl ? mEl.value : '' }; safeSet(CALL_KEY, JSON.stringify(calls)); syncUI(); });
+        if (mEl) mEl.addEventListener('input', function () { calls[id] = { status: calls[id] ? calls[id].status : null, units: uEl ? Number(uEl.value || 0) : 1.0, memo: mEl.value }; safeSet(CALL_KEY, JSON.stringify(calls)); });
+      });
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          const lines = ['[베트맨 260148회차 내 최종 픽]'];
+          let sel = 0, sumU = 0;
+          panels.forEach(function (panel) {
+            const c = calls[panel.getAttribute('data-call-id')];
+            if (!c || !c.status) return;
+            const stTxt = c.status === 'enter' ? '✅ 진입 확정' : (c.status === 'reduce' ? '⚠️ 유닛 축소' : '⛔ 보류·패스');
+            const uTxt = c.status === 'pass' ? '' : ' (' + Number(c.units || 0).toFixed(1) + 'U)';
+            const mTxt = c.memo ? ' — ' + c.memo : '';
+            lines.push('• ' + panel.getAttribute('data-label') + ': ' + stTxt + uTxt + mTxt);
+            if (c.status !== 'pass') { sel += 1; sumU += Number(c.units || 0); }
+          });
+          if (lines.length === 1) { showToast('선택된 픽이 없습니다.'); return; }
+          lines.push('총 진입: ' + sel + '경기 · ' + sumU.toFixed(1) + 'U');
+          const ta = document.createElement('textarea');
+          ta.value = lines.join('\n'); ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); showToast('내 최종 픽이 복사되었습니다.'); } catch (e) { showToast('복사 실패'); }
+          document.body.removeChild(ta);
+        });
+      }
+      syncUI();
+    })();
+  </script>
+</body>
+</html>
